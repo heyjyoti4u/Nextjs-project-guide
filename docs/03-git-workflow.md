@@ -1,35 +1,44 @@
-# Phase 2 — Git workflow: branch, PR, merge
+# Phase 2 — Technical SEO foundations for Next.js
 
-## Daily workflow
+## Outcome
+Search engines and users can discover intended pages, understand their purpose, and reach a consistent canonical URL.
 
-```bash
-# FILE: terminal
-git switch main
-git pull --ff-only origin main
-git switch -c feat/task-list
-# edit, test, then inspect
-git status
-git diff
- git add .
-git commit -m "feat: add task list API"
-git push -u origin feat/task-list
+## Metadata with the App Router
+Set a trusted production origin in the root layout. Use the Next.js Metadata API for titles, descriptions, Open Graph, robots, and canonicals. Dynamic routes should generate metadata from the same content record used to render the page.
+
+```ts
+// FILE: app/layout.tsx
+import type { Metadata } from "next";
+const siteUrl = new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.com");
+export const metadata: Metadata = {
+  metadataBase: siteUrl,
+  title: { default: "Brand — Value proposition", template: "%s | Brand" },
+  description: "A specific, accurate summary of the website offer.",
+  robots: { index: true, follow: true },
+};
 ```
 
-Use `feat/`, `fix/`, `docs/`, or `chore/` prefixes. Keep commits focused and explain intent.
+Never construct canonicals from an untrusted Host header. Canonicals should use the preferred HTTPS hostname and normally exclude tracking parameters.
 
-## Pull request template
+## Sitemap and robots
+Create app/sitemap.ts from published, canonical, indexable content only. Create app/robots.ts with deliberate crawl rules and the sitemap URL. Exclude drafts, redirects, duplicate URLs, and noindex pages. Robots.txt is not access control; protect staging with authentication or deployment controls.
 
-Include: problem, solution, changed files, screenshots or API examples, tests run, environment changes, migration notes, and known follow-ups. Link the issue. Request one reviewer.
+## Rendering and crawlability
+- Prefer Server Components for content-heavy routes.
+- Keep important copy, links, metadata, and structured data in server-rendered output.
+- Use static generation or revalidation for stable marketing content.
+- Avoid infinite filter/search URL spaces and indexable empty result pages.
+- Return correct status codes for missing content; avoid soft 404s.
+- Keep internal links pointed at canonical destinations.
 
-## Review rules
+## Redirect hygiene
+Choose one hostname and HTTPS version. Redirect old URLs directly to the closest replacement. Avoid chains, loops, and unnecessary URL variants. Preserve campaign parameters where needed, but do not let them create duplicate canonical pages.
 
-Review behavior, security, accessibility, tests, and maintainability—not personal style. Ask questions instead of silently rewriting. The author resolves comments and pushes follow-up commits. Squash only when the team agrees.
-
-## Merge policy
-
-Protect `main`, require CI, require one approval, and disable force pushes. After merge, delete the branch and tell the team what changed.
-
-- [ ] Branch started from updated `main`.
-- [ ] PR is focused and linked to an issue.
-- [ ] CI is green and review is approved.
-- [ ] Merge and deployment status were recorded.
+## Checklist
+- [ ] Unique title and description on each indexable route.
+- [ ] Canonical origin is trusted and configured.
+- [ ] Sitemap contains only published canonical pages.
+- [ ] Robots rules are intentional; private pages are protected.
+- [ ] Important content renders without client-only interaction.
+- [ ] Redirects are one-hop and tested.
+- [ ] 404 behavior returns correct status codes.
