@@ -1,37 +1,37 @@
-/* Launchpad Engineering Guide — tiny static docs engine (no build step needed) */
+/* Marketing Growth Launchpad — static guide engine (no build step needed) */
 (function () {
   'use strict';
 
   // ---- Add your GitHub repository URL here to enable the "Edit this page" link ----
-  var REPO_URL = ''; // e.g. 'https://github.com/your-name/team-build-guide'
+  var REPO_URL = 'https://github.com/heyjyoti4u/Nextjs-project-guide';
 
   var GROUPS = [
-    { title: 'Getting started', items: [
-      { id: 'overview', num: 'Start', title: 'Overview & Roadmap', file: 'docs/00-overview.md', blurb: 'The complete plan at a glance' },
-      { id: 'team-setup', num: '0', title: 'Team & Tools Setup', file: 'docs/01-team-setup.md', blurb: 'Accounts, tools, laptop ready' }
+    { title: 'Start here', items: [
+      { id: 'overview', num: 'Start', title: 'Marketing Growth Roadmap', file: 'docs/00-overview.md', blurb: 'From positioning to measurable growth' },
+      { id: 'strategy', num: '0', title: 'Brand, Audience & Positioning', file: 'docs/01-team-setup.md', blurb: 'Define who you serve and why you win' }
     ]},
-    { title: 'Foundation', items: [
-      { id: 'repo-structure', num: '1', title: 'Repo & Project Structure', file: 'docs/02-repo-structure.md', blurb: 'Monorepo, folders, configs' },
-      { id: 'git-workflow', num: '2', title: 'Git Workflow: Branch → PR → Merge', file: 'docs/03-git-workflow.md', blurb: 'A practical daily workflow' }
+    { title: 'SEO foundation', items: [
+      { id: 'keyword-research', num: '1', title: 'Keyword & Search Intent Research', file: 'docs/02-repo-structure.md', blurb: 'Map demand, intent, and page targets' },
+      { id: 'technical-seo', num: '2', title: 'Technical SEO for Next.js', file: 'docs/03-git-workflow.md', blurb: 'Metadata, crawlability, indexing, schema' },
+      { id: 'content-strategy', num: '3', title: 'Content Strategy & Topic Clusters', file: 'docs/04-frontend.md', blurb: 'Pillars, clusters, briefs, editorial calendar' },
+      { id: 'on-page-seo', num: '4', title: 'On-page SEO & Content Writing', file: 'docs/05-backend.md', blurb: 'Titles, headings, links, helpful content' }
     ]},
-    { title: 'Build', items: [
-      { id: 'frontend', num: '3', title: 'Next.js + Tailwind Frontend', file: 'docs/04-frontend.md', blurb: 'Pages, components, API client' },
-      { id: 'backend', num: '4', title: 'Node.js Backend API', file: 'docs/05-backend.md', blurb: 'Express, validation, errors' },
-      { id: 'database', num: '5', title: 'Supabase Database', file: 'docs/06-database.md', blurb: 'Tables, migrations, access' },
-      { id: 'auth', num: '6', title: 'Firebase Authentication', file: 'docs/07-auth.md', blurb: 'Login, signup, token verify' },
-      { id: 'notifications', num: '7', title: 'Firebase Notifications', file: 'docs/08-notifications.md', blurb: 'Push notifications (FCM)' },
-      { id: 'first-feature', num: '8', title: 'First Full Feature (End-to-End)', file: 'docs/09-first-feature.md', blurb: 'A DB → API → UI → PR example' }
+    { title: 'Build the marketing site', items: [
+      { id: 'nextjs-pages', num: '5', title: 'Next.js Marketing Architecture', file: 'docs/06-database.md', blurb: 'Landing pages, blog, CMS, reusable sections' },
+      { id: 'schema-performance', num: '6', title: 'Structured Data & Performance', file: 'docs/07-auth.md', blurb: 'JSON-LD, Core Web Vitals, accessibility' },
+      { id: 'conversion', num: '7', title: 'Landing Pages & Conversion Design', file: 'docs/08-notifications.md', blurb: 'Proof, offers, forms, calls to action' },
+      { id: 'lead-generation', num: '8', title: 'Lead Generation & CRM', file: 'docs/09-first-feature.md', blurb: 'Forms, validation, routing, follow-up' }
     ]},
-    { title: 'Quality & Release', items: [
-      { id: 'testing', num: '9', title: 'Testing & Code Quality', file: 'docs/10-testing-quality.md', blurb: 'Lint, format, tests, hooks' },
-      { id: 'ci-cd', num: '10', title: 'CI/CD with GitHub Actions', file: 'docs/11-ci-cd.md', blurb: 'Auto checks har PR par' },
-      { id: 'deployment', num: '11', title: 'Production Deployment', file: 'docs/12-deployment.md', blurb: 'Vercel, Render, env vars' },
-      { id: 'scalability', num: '12', title: 'Scalability & Security', file: 'docs/13-scalability-security.md', blurb: 'Production-ready checklist' }
+    { title: 'Measure & acquire', items: [
+      { id: 'analytics', num: '9', title: 'GA4, GTM & Event Analytics', file: 'docs/10-testing-quality.md', blurb: 'Measure traffic and meaningful outcomes' },
+      { id: 'attribution', num: '10', title: 'UTM, Attribution & Consent', file: 'docs/11-ci-cd.md', blurb: 'Campaign tracking and privacy controls' },
+      { id: 'paid-growth', num: '11', title: 'Paid Search & Social Campaigns', file: 'docs/12-deployment.md', blurb: 'Google Ads, Meta Ads, campaign structure' },
+      { id: 'email-automation', num: '12', title: 'Email & Marketing Automation', file: 'docs/13-scalability-security.md', blurb: 'Lifecycle journeys and segmentation' }
     ]},
-    { title: 'Mentor Kit', items: [
-      { id: 'mentor', num: 'M', title: 'Mentor Guide: Review & Merge', file: 'docs/14-mentor-guide.md', blurb: 'PR review ka process' },
-      { id: 'templates', num: 'T', title: 'Templates & Checklists', file: 'docs/15-templates.md', blurb: 'Copy-paste templates' },
-      { id: 'troubleshooting', num: '?', title: 'Troubleshooting & FAQ', file: 'docs/16-troubleshooting.md', blurb: 'Aam errors aur fixes' }
+    { title: 'Optimize & operate', items: [
+      { id: 'cro-experiments', num: '13', title: 'CRO & A/B Experimentation', file: 'docs/14-mentor-guide.md', blurb: 'Hypotheses, funnels, testing discipline' },
+      { id: 'reporting', num: '14', title: 'SEO Reporting & Growth Dashboards', file: 'docs/15-templates.md', blurb: 'KPIs, reporting cadence, templates' },
+      { id: 'launch-audit', num: '15', title: 'Launch, Audit & Troubleshooting', file: 'docs/16-troubleshooting.md', blurb: 'Go-live QA and ongoing maintenance' }
     ]}
   ];
 
@@ -278,7 +278,7 @@
       if (current !== id) return;
       render(id, md);
       var item = FLAT.filter(function (x) { return x.id === id; })[0];
-      document.title = item.title + ' — Launchpad Engineering Guide';
+      document.title = item.title + ' — Marketing Growth Launchpad';
       window.scrollTo(0, 0);
     }).catch(showError);
   }
