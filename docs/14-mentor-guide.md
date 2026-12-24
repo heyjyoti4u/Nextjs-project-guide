@@ -1,20 +1,31 @@
-# Mentor guide — review and merge
+# Phase 13 — Conversion rate optimization and experimentation
 
-## Review sequence
+## Outcome
+Improve the website using evidence and controlled experiments rather than opinions or random design changes.
 
-1. Confirm the PR has a clear issue and acceptance criteria.
-2. Check the diff for scope, naming, and architecture.
-3. Run the documented test commands.
-4. Inspect authorization, validation, migrations, and error states.
-5. Leave specific, teachable comments.
-6. Approve only when the author has responded to all required changes.
+## Find friction
+Combine analytics funnels, form abandonment, support/sales feedback, usability sessions, and performance data. Session replay tools must mask sensitive information and respect consent.
 
-## Merge checklist
+## Write a hypothesis
+> Because [observed evidence], we believe changing [specific element] for [audience] will improve [primary metric], while keeping [guardrail] stable.
 
-- [ ] CI is green.
-- [ ] Required reviewer approved.
-- [ ] No unresolved security or data issues.
-- [ ] Migration and environment changes are documented.
-- [ ] Release note or team update is ready.
+Examples: clarify the hero value proposition, reduce unnecessary form fields, move a relevant case study closer to the CTA, or improve mobile navigation.
 
-Prefer coaching questions such as “What happens when this token expires?” over vague comments such as “make this better.”
+## Experiment discipline
+- Define primary metric and guardrails before launch.
+- Change one meaningful variable when possible.
+- Estimate required sample and duration before interpreting results.
+- Avoid stopping early because a dashboard temporarily looks positive.
+- Record audience, dates, variants, exclusions, and outcome.
+- Roll back if guardrails show harm.
+
+## Low-traffic alternatives
+For low-traffic sites, use moderated usability tests, customer interviews, session analysis, and before/after diagnostics. A/B tests with insufficient sample create false confidence.
+
+## Checklist
+- [ ] Friction is supported by observed evidence.
+- [ ] Hypothesis and primary metric are written before changes.
+- [ ] Guardrails and sample/duration plan are defined.
+- [ ] Variants work accessibly on mobile and desktop.
+- [ ] Result and limitations are documented.
+- [ ] Winning changes are monitored after rollout.
