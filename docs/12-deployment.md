@@ -1,15 +1,29 @@
-# Phase 11 — Production deployment
+# Phase 11 — Paid search and paid social campaigns
 
-## GitHub Pages for this guide
+## Outcome
+Paid campaigns have a clear audience, offer, landing page, measurement plan, and budget guardrails before spend begins.
 
-This guide is static: `index.html`, `assets/`, and `docs/` are published from the repository root. In GitHub, open **Settings → Pages → Deploy from a branch**, choose `main` and `/(root)`, then save. Do not use root-relative URLs such as `/assets/style.css`; relative URLs keep project pages working.
+## Campaign planning
+1. Define the objective: qualified lead, sale, signup, or another measurable outcome.
+2. Identify audience, intent, geography, exclusions, and buying stage.
+3. Match the ad promise to a dedicated landing page.
+4. Verify conversion tracking and consent before launch.
+5. Define budget, bid strategy, schedule, and decision rules.
+6. Launch with a controlled scope and review search terms, placements, and lead quality.
 
-## Deploying the product
+## Search campaigns
+Group keywords by intent and landing page. Separate brand and non-brand reporting. Add negative keywords to reduce irrelevant spend. Keep ad copy accurate and aligned with page content. Avoid sending every query to the homepage.
 
-Host the Next.js frontend on a platform that supports its runtime and the Node API on a serverless or container host. Point the frontend to the API URL, configure production environment variables, and enable CORS only for approved origins.
+## Social campaigns
+Use audience hypotheses and creative variations. Make the offer clear in the creative and landing page. Track campaign and creative identifiers consistently. Respect platform policies and privacy requirements.
 
-- [ ] Production variables exist outside Git.
-- [ ] Database migrations ran successfully.
-- [ ] Health endpoint and logs are observable.
-- [ ] Custom domain, HTTPS, redirects, and rollback are tested.
-- [ ] The team has a release and incident contact.
+## Measurement and budget
+Do not optimize only for clicks or low-cost leads. Connect campaign data to qualified status or revenue where possible. Check duplicate conversions, attribution gaps, and lead quality. Set a test budget the business can afford to lose; do not scale from a few conversions.
+
+## Checklist
+- [ ] Objective and conversion definition are documented.
+- [ ] Landing page matches ad promise and audience.
+- [ ] Tracking and consent are verified before spend.
+- [ ] Negative keywords and exclusions are reviewed.
+- [ ] Lead quality is visible to marketing and sales.
+- [ ] Budget and pause criteria are agreed.
