@@ -1,39 +1,47 @@
-# From idea to production
+# Build a marketing engine with Next.js
 
 <div class="hero">
-  <h1>Launchpad Engineering Guide</h1>
-  <p class="lead">A practical playbook for student teams building a scalable web product with Next.js, Tailwind CSS, Node.js, Supabase, and Firebase.</p>
-  <div class="chips"><span class="chip">16 phases</span><span class="chip">GitHub-first workflow</span><span class="chip">Production habits</span></div>
+  <h1>Marketing Growth Launchpad</h1>
+  <p class="lead">A practical, step-by-step playbook for turning a Next.js website into a search-first acquisition engine: strategy, technical SEO, content, conversion, analytics, campaigns, and lifecycle growth.</p>
+  <div class="chips"><span class="chip">16 learning phases</span><span class="chip">SEO + content first</span><span class="chip">Measure qualified growth</span></div>
 </div>
 
 > [!NOTE]
-> This is a static documentation site. It works on GitHub Pages because the browser loads Markdown files directly; no server or build step is required.
+> This is a static documentation experience hosted on GitHub Pages. The guide content is Markdown, while the navigation, search, theme, and progress checklist are powered by the existing browser-side guide engine.
 
-## How to use this guide
+## What you will build
 
-1. Read the phases in order.
-2. Create the repository and branch rules before writing feature code.
-3. Complete each checklist on the page; progress is saved in this browser.
-4. Use the reference implementation in `reference/` as a learning baseline, not as a substitute for review.
-5. Every feature ends with tests, a pull request, review, and a documented merge.
+A marketing website that clearly communicates its value, can be crawled and understood by search engines, publishes useful content, captures qualified leads, and measures the journey from first visit to conversion.
 
-## The delivery path
+## How to use this roadmap
+
+1. Work through the phases in order. Each phase ends with practical deliverables and a checklist.
+2. Start with customer and business understanding. Do not begin by publishing random keywords.
+3. Use the Next.js examples as implementation patterns and adapt them to the repository's actual app and content model.
+4. Configure analytics and advertising only after defining events, consent requirements, and success metrics.
+5. Complete the launch audit before treating the site as production-ready.
+
+## The growth path
 
 <div id="roadmap-grid"></div>
 
-## Team contract
+## The operating principles
 
-- **Small branches:** one issue, one branch, one pull request.
-- **Visible work:** link every PR to an issue and describe changed files.
-- **Protected quality:** no direct pushes to `main`; all checks must pass.
-- **Safe secrets:** environment variables only; never commit credentials.
-- **Ownership:** every feature has an owner and a reviewer.
+- **Audience before channels:** understand the customer, problem, buying process, and alternatives.
+- **Intent before volume:** a relevant query from the right audience is more valuable than untargeted traffic.
+- **Helpful content before publishing velocity:** every page must add real value and have a clear purpose.
+- **Technical quality supports discovery:** crawlability, rendering, performance, and accessible UX are foundations.
+- **Measure outcomes, not vanity metrics:** qualified leads and revenue matter more than sessions alone.
+- **Privacy is part of the product:** respect consent, data minimization, and user expectations.
 
 ## Definition of done
 
-- [ ] The feature works locally on a clean checkout.
-- [ ] Loading, empty, error, and permission states are handled.
-- [ ] Validation and authorization are enforced on the server.
-- [ ] Tests cover the important path and failure cases.
-- [ ] The PR explains what changed, why, how it was tested, and what remains.
-- [ ] The mentor reviewed and merged the PR.
+- [ ] Positioning, audience, offer, and conversion goal are documented.
+- [ ] Keyword map connects intent to unique page URLs.
+- [ ] Technical SEO checks pass on representative routes.
+- [ ] Content is original, reviewed, internally linked, and useful.
+- [ ] Forms work and leads reach the correct destination.
+- [ ] Analytics events are tested and do not expose personal data.
+- [ ] Consent requirements are implemented for the markets served.
+- [ ] Performance, accessibility, mobile UX, and redirects are checked.
+- [ ] Search Console and conversion reporting have an owner.
