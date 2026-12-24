@@ -1,20 +1,27 @@
-# Phase 12 — Scalability and security
+# Phase 12 — Email marketing and lifecycle automation
 
-Start with measurements, not premature infrastructure. Add indexes for measured slow queries, paginate lists, cache stable reads, queue slow notifications, and enforce rate limits on expensive or public endpoints.
+## Outcome
+Subscribers and customers receive relevant communication with clear preferences and measurable outcomes.
 
-## Security baseline
+## Lifecycle journeys
+Common journeys include welcome/onboarding after signup, educational nurture for requested resources, product activation based on usage, trial reminders where expected and permitted, customer education/renewal, and appropriate re-engagement.
 
-- Validate every input on the server.
-- Apply least privilege to database and Firebase credentials.
-- Use secure cookies where sessions are used.
-- Configure CORS, security headers, request size limits, and timeouts.
-- Redact tokens and personal data from logs.
-- Review dependencies and rotate credentials after exposure.
+## Segmentation
+Segment by declared interests, lifecycle stage, product use, or relevant business context. Avoid sensitive profiling and segments that cannot be explained to the user.
 
-## Reliability
+## Email quality
+Use a recognizable sender, useful subject line, concise copy, accessible layout, and one primary CTA. Test mobile rendering and links. Make the message useful when images are disabled.
 
-Add request IDs, structured logs, error alerts, backups, migration rollback notes, and a simple runbook. Define SLOs only after you can measure latency and errors.
+## Consent and deliverability
+Use permission-based lists and honor unsubscribe/preferences promptly. Configure SPF, DKIM, and DMARC for the sending domain. Monitor bounces, complaints, and sender reputation. Do not buy lists or scrape addresses.
 
-- [ ] Threat model covers auth, data access, uploads, and abuse.
-- [ ] Load-sensitive endpoints have limits and pagination.
-- [ ] Recovery steps have been tested, not only written.
+## Automation safety
+Use idempotent event triggers. Prevent duplicate sends, suppress unsubscribed users, and stop sequences after conversion or preference changes. Keep secrets server-side and log delivery status without exposing message contents.
+
+## Checklist
+- [ ] Journeys have a clear purpose and owner.
+- [ ] Segments use appropriate, explainable criteria.
+- [ ] Unsubscribe and preference links work.
+- [ ] SPF, DKIM, and DMARC are configured.
+- [ ] Duplicate-send controls are tested.
+- [ ] Outcomes matter more than open rate alone.
