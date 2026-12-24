@@ -1,27 +1,32 @@
-# Phase 3 — Next.js and Tailwind frontend
+# Phase 3 — Content strategy and topic clusters
 
-## Build the UI in layers
+## Outcome
+A sustainable editorial system with topic pillars, supporting content, quality standards, and a realistic publishing cadence.
 
-Start with semantic page structure, then reusable components, then data states. Use Server Components for static and server-fetched UI; add `use client` only for interaction. Keep API calls in `lib/api.ts`, not inside random components.
+## Build a topic cluster
+- **Pillar page:** comprehensive overview of a broad problem.
+- **Supporting articles:** focused answers to subtopics and questions.
+- **Commercial pages:** product, service, solution, pricing, and comparison pages.
+- **Trust assets:** case studies, author profiles, methodology, and documentation.
 
-```tsx
-// FILE: app/tasks/page.tsx
-import { TaskList } from '@/components/tasks/task-list'
+Link pages contextually where it helps readers. Do not repeat exact-match anchors merely for SEO.
 
-export default function TasksPage() {
-  return <main><h1>Tasks</h1><TaskList /></main>
-}
-```
+## Content formats
+Choose format based on intent: how-to guide, checklist, comparison, case study, glossary, product walkthrough, research report, template, or troubleshooting guide. Do not force every topic into a generic long blog post.
 
-## Required states
+## Editorial brief
+Include audience/problem, primary query and intent, existing pages to link to, unique angle and evidence, outline/examples/visuals/sources, author/reviewer, CTA, publication date, and refresh trigger.
 
-Every data view needs loading, empty, error, unauthorized, and success states. Use labels, keyboard focus, visible validation, responsive layouts, and meaningful `alt` text.
+## Quality standards
+Demonstrate first-hand experience or credible expertise, answer clearly, explain limitations, cite important claims, and avoid filler. Add original screenshots, data, examples, or expert insight when useful. Keep author bios and dates accurate.
 
-## Tailwind rules
+## Editorial calendar
+Plan a realistic mix of pillar content, supporting articles, commercial pages, and refreshes. Prioritize usefulness and business relevance over arbitrary publishing frequency.
 
-Use design tokens and existing utility patterns. Avoid arbitrary values unless they represent a real design decision. Keep components small: `Button`, `Input`, `FormField`, `TaskCard`, and `ErrorMessage` should be reusable.
-
-- [ ] Page works at mobile and desktop widths.
-- [ ] Keyboard navigation and focus are visible.
-- [ ] API errors are understandable to users.
-- [ ] No secret or privileged logic lives in the browser.
+## Checklist
+- [ ] Each cluster has a pillar and meaningful supporting pages.
+- [ ] Every brief has one clear intent and distinct angle.
+- [ ] Claims and statistics have reliable sources.
+- [ ] Authors, reviewers, and dates are accurate.
+- [ ] Internal links support the reader journey.
+- [ ] Calendar has owners and refresh triggers.
