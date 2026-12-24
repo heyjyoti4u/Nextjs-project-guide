@@ -1,21 +1,40 @@
-# Next.js Technical SEO, Analytics & Growth Marketing Guide
+# Next.js Technical SEO, Content Marketing & Growth Playbook
 
-A production-ready engineering playbook and reference codebase for building fast, crawlable, conversion-focused Next.js websites wired with modern marketing tools.
+A practical engineering and marketing guide for building fast, crawlable, measurable, conversion-focused websites with the Next.js App Router.
 
-## What This Guide Covers
-- **Technical SEO (Next.js App Router):** Dynamic Metadata API, canonical URLs, JSON-LD (`Organization`, `FAQPage`), `sitemap.ts`, `robots.ts`, and Core Web Vitals (LCP, CLS, INP).
-- **Attribution & Tracking Stack:** Persistent UTM + click-ID (`gclid`, `fbclid`) capture, unified GA4/GTM + Meta Pixel + Microsoft Clarity event dispatcher.
-- **Lead-Gen Backend:** Zod-validated `/api/leads` endpoint, Supabase attribution schema, honeypot + rate-limit spam protection, and non-blocking CRM/Slack webhook forwarding.
-- **Go-Live Playbook:** Canonical domain redirects, Consent Mode v2, Lighthouse CI budgets, Google Search Console, and post-launch QA.
+## What this repository helps you build
 
-## Structure
-- `docs/` — 17-chapter step-by-step guide from marketing stack setup to go-live troubleshooting.
-- `reference/web-src/` — Drop-in Next.js SEO helpers, attribution utilities, analytics dispatcher, and `LeadCaptureForm`.
-- `reference/api/` — Express + Supabase lead-capture API with attribution storage and webhook triggers.
+- **SEO foundations:** Metadata API, canonical URLs, sitemap, robots, redirects, structured data, crawlability, and indexation.
+- **Content marketing:** Keyword intent maps, topic clusters, editorial workflow, content briefs, on-page SEO, and content refreshes.
+- **Marketing website architecture:** Homepage, product/service pages, industry pages, pricing, case studies, blog, contact, and lead capture.
+- **Analytics and attribution:** GA4/GTM event design, UTM and click-ID capture, consent-aware tags, conversion tracking, and reporting.
+- **Lead generation:** Server-side validation, spam controls, attribution storage, CRM/webhook delivery, and operational safeguards.
+- **Growth optimization:** Landing-page CRO, experimentation, Core Web Vitals, and launch/maintenance checklists.
 
-## Quick Start (Reference API)
-```bash
-cd reference/api
-pnpm install
-pnpm test
-pnpm dev
+## Guide map
+
+| File | What it covers |
+|---|---|
+| docs/18-marketing-content-seo-playbook.md | End-to-end SEO, content strategy, analytics, marketing tools, CRO, and launch operations |
+| docs/19-nextjs-marketing-implementation.md | Recommended Next.js App Router structure and implementation requirements |
+| docs/20-content-brief-template.md | Reusable content brief for articles and landing pages |
+
+The existing docs/ and reference/ material remains the implementation reference for the broader guide.
+
+## Suggested implementation order
+
+1. Define audience, positioning, conversion goals, and page inventory.
+2. Build marketing page templates and reusable content components.
+3. Implement metadata, canonical URLs, sitemap, robots, redirects, and relevant JSON-LD.
+4. Publish a useful pillar-and-cluster content set with internal links.
+5. Add consent-aware analytics and a documented conversion event model.
+6. Add secure lead capture and CRM delivery.
+7. Test accessibility, mobile UX, performance, forms, and search indexation before launch.
+
+## Tooling principles
+
+Start with Search Console, one analytics platform, performance monitoring, consent management where required, and the CRM already used by the business. Add SEO research, session replay, experimentation, and lifecycle automation only when there is a clear use case, owner, and privacy review.
+
+## Important
+
+This repository is a guide/reference, not a guarantee of search rankings. Verify current framework APIs and vendor requirements before shipping. Adapt examples to your actual domain, content model, privacy obligations, and existing application architecture.
