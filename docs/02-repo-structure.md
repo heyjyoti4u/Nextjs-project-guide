@@ -1,39 +1,56 @@
-# Phase 1 — Repository and project structure
+# Phase 1 — Keyword research and search intent mapping
 
-## Recommended layout
+## Outcome
 
-```text
-project/
-├─ apps/web/                 # Next.js frontend
-├─ apps/api/                 # Node.js API
-├─ packages/config/          # shared lint and TypeScript config
-├─ docs/                     # team decisions and runbooks
-├─ .github/workflows/        # CI checks
-├─ .env.example
-└─ README.md
-```
+Every important search topic maps to the right page type, audience need, and business outcome. Keyword research informs the information architecture; it does not dictate awkward copy.
 
-If the team is not ready for a monorepo, keep `web/` and `api/` as two repositories. The important rule is that ownership and deployment boundaries remain obvious.
+## Research workflow
 
-## Naming rules
+1. Collect customer language from interviews, support tickets, sales calls, forums, and site search.
+2. Expand topics with keyword tools and search suggestions.
+3. Review the current search results to understand intent and expected page format.
+4. Group close variants by intent rather than creating one page per phrase.
+5. Prioritize topics by relevance, business value, realistic competitiveness, and ability to create a better answer.
+6. Assign each cluster one primary URL and useful supporting pages.
 
-Use PascalCase for React components, camelCase for functions, kebab-case for route segments, and singular resource names in code. Keep feature code together rather than scattering one feature across unrelated folders.
+## Intent categories
 
-## Environment variables
+| Intent | Typical need | Suitable page |
+|---|---|---|
+| Informational | Learn, diagnose, understand | Guide, tutorial, glossary |
+| Commercial investigation | Compare options | Comparison, alternatives, use-case page |
+| Transactional | Take action or buy | Product, service, pricing, signup |
+| Navigational | Reach a known brand/resource | Brand, login, support |
 
-Commit names and safe examples in `.env.example`; never values.
+## Keyword map template
 
-```env
-# FILE: .env.example
-NEXT_PUBLIC_API_URL=http://localhost:4000
-SUPABASE_URL=
-SUPABASE_ANON_KEY=
-FIREBASE_PROJECT_ID=
-```
+| Topic cluster | Primary query | Intent | Target URL | Supporting content | Conversion |
+|---|---|---|---|---|---|
+| Example: analytics | analytics for SaaS | Commercial | /solutions/saas-analytics | setup guide, metrics guide | Demo |
+| Example: performance | improve Core Web Vitals | Informational | /blog/core-web-vitals | LCP, INP, CLS articles | Newsletter |
+
+Examples are illustrative; validate real demand and competition for your market.
+
+## Prioritization
+
+Score each topic against:
+- Audience and product relevance.
+- Intent alignment with an actual page or offer.
+- Evidence and expertise available to produce a strong answer.
+- Search competition and realistic differentiation.
+- Commercial value and the next useful action.
+
+Do not treat third-party search volume or difficulty as exact facts. They are estimates and should be checked against actual Search Console performance after publication.
+
+## Avoid cannibalization and doorway pages
+
+Two pages should not target the same intent with nearly identical content. Do not mass-generate location or industry pages by swapping names. Each indexable page needs a distinct audience purpose, evidence, and value.
 
 ## Checklist
 
-- [ ] The README explains setup in under ten minutes.
-- [ ] Build output and secrets are ignored.
-- [ ] Each app has a clear start, test, and build command.
-- [ ] Shared types have one source of truth.
+- [ ] Search topics came from customer language and keyword research.
+- [ ] Search intent is recorded for every priority cluster.
+- [ ] Each cluster has one preferred URL.
+- [ ] Existing pages are mapped before new URLs are created.
+- [ ] Priority reflects business relevance, not volume alone.
+- [ ] Thin, duplicate, or doorway page ideas are excluded.
