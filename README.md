@@ -1,40 +1,30 @@
-# Next.js Technical SEO, Content Marketing & Growth Playbook
+# Marketing Growth Launchpad
 
-A practical engineering and marketing guide for building fast, crawlable, measurable, conversion-focused websites with the Next.js App Router.
+A hands-on, phase-by-phase guide for building a search-first marketing website with Next.js and growing it through technical SEO, content strategy, conversion optimization, analytics, paid acquisition, and lifecycle marketing.
 
-## What this repository helps you build
+## What this guide covers
 
-- **SEO foundations:** Metadata API, canonical URLs, sitemap, robots, redirects, structured data, crawlability, and indexation.
-- **Content marketing:** Keyword intent maps, topic clusters, editorial workflow, content briefs, on-page SEO, and content refreshes.
-- **Marketing website architecture:** Homepage, product/service pages, industry pages, pricing, case studies, blog, contact, and lead capture.
-- **Analytics and attribution:** GA4/GTM event design, UTM and click-ID capture, consent-aware tags, conversion tracking, and reporting.
-- **Lead generation:** Server-side validation, spam controls, attribution storage, CRM/webhook delivery, and operational safeguards.
-- **Growth optimization:** Landing-page CRO, experimentation, Core Web Vitals, and launch/maintenance checklists.
+- Brand positioning, audience research, and conversion journeys.
+- Keyword research, search intent, topic clusters, and editorial operations.
+- Next.js App Router metadata, canonicals, sitemap, robots, redirects, and crawlability.
+- On-page SEO, helpful content, structured data, accessibility, and Core Web Vitals.
+- Marketing website architecture, landing pages, lead forms, and CRM workflows.
+- GA4, Google Tag Manager, UTM attribution, consent, and privacy-aware measurement.
+- Paid search/social, email automation, CRO, reporting, and launch audits.
 
-## Guide map
+## Learning roadmap
 
-| File | What it covers |
-|---|---|
-| docs/18-marketing-content-seo-playbook.md | End-to-end SEO, content strategy, analytics, marketing tools, CRO, and launch operations |
-| docs/19-nextjs-marketing-implementation.md | Recommended Next.js App Router structure and implementation requirements |
-| docs/20-content-brief-template.md | Reusable content brief for articles and landing pages |
+The website sidebar contains 16 marketing phases grouped into:
+1. Start here — strategy and positioning.
+2. SEO foundation — keyword research, technical SEO, content strategy, on-page SEO.
+3. Build the marketing site — Next.js architecture, structured data, performance, conversion, lead generation.
+4. Measure and acquire — analytics, attribution, paid campaigns, lifecycle email.
+5. Optimize and operate — experimentation, reporting, launch audit.
 
-The existing docs/ and reference/ material remains the implementation reference for the broader guide.
+## Use the guide
 
-## Suggested implementation order
-
-1. Define audience, positioning, conversion goals, and page inventory.
-2. Build marketing page templates and reusable content components.
-3. Implement metadata, canonical URLs, sitemap, robots, redirects, and relevant JSON-LD.
-4. Publish a useful pillar-and-cluster content set with internal links.
-5. Add consent-aware analytics and a documented conversion event model.
-6. Add secure lead capture and CRM delivery.
-7. Test accessibility, mobile UX, performance, forms, and search indexation before launch.
-
-## Tooling principles
-
-Start with Search Console, one analytics platform, performance monitoring, consent management where required, and the CRM already used by the business. Add SEO research, session replay, experimentation, and lifecycle automation only when there is a clear use case, owner, and privacy review.
+Open the GitHub Pages site, follow the phases in order, and complete the checklists. Progress is stored in the current browser. The guide is a static documentation site: GitHub Pages serves `index.html`, `assets/`, and `docs/` directly; there is no Next.js runtime or build step in this documentation viewer.
 
 ## Important
 
-This repository is a guide/reference, not a guarantee of search rankings. Verify current framework APIs and vendor requirements before shipping. Adapt examples to your actual domain, content model, privacy obligations, and existing application architecture.
+This is an implementation and learning playbook, not a promise of search rankings or business results. Validate current Next.js APIs, vendor requirements, privacy obligations, and keyword opportunities before production use. Adapt code examples to your actual domain, CMS, analytics setup, and application architecture.
