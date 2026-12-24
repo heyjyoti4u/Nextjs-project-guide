@@ -1,25 +1,30 @@
-# Phase 8 — First full feature: task creation
+# Phase 8 — Lead generation, forms, and CRM integration
 
-Use one small feature to prove the complete path.
+## Outcome
+A valid enquiry reaches the right team safely, with useful context and without exposing private data.
 
-## 1. Define acceptance criteria
+## Lead journey
+Visitor submits form → server validates → spam/rate checks → lead is stored or routed → CRM/webhook receives event → confirmation shown → analytics records confirmed conversion.
 
-A signed-in user can create a task with a title from 1–200 characters, sees validation errors, and sees the new task after a successful response. Another user cannot read or edit it.
+## Server-side validation
+Use a strict schema (for example Zod) on the server. Normalize values, limit lengths, reject unexpected fields, and never trust client-side validation alone. Add rate limiting, honeypot or equivalent abuse detection, and origin/CSRF protections appropriate to deployment.
 
-## 2. Implement in order
+## Data handling
+Store only fields needed for the stated purpose. Keep private credentials server-only. Restrict database access with least privilege. Never send form contents, emails, phone numbers, or personal data to analytics.
 
-1. Add the database migration and RLS policy.
-2. Add schema validation and a service method.
-3. Add `POST /tasks` and `GET /tasks` routes.
-4. Add API client functions.
-5. Add form, pending state, error state, and success refresh.
-6. Add unit, integration, and browser tests.
+Capture attribution separately from lead identity where practical. Record only allowed UTM/click identifiers and apply retention rules.
 
-## 3. PR evidence
+## CRM reliability
+Use asynchronous forwarding with retries, idempotency, timeouts, and operational logging. Avoid blocking the visitor on slow CRM requests. Track delivery failures and provide a retry/reconciliation process.
 
-List every changed file and why. Include the migration, endpoint example, test command, screenshot, and security notes. A reviewer should be able to reproduce the feature from the PR alone.
+## Confirmation and follow-up
+Tell visitors what happens next without promising an unrealistic response time. Send marketing emails only when a lawful basis and appropriate preferences exist. Include working unsubscribe controls.
 
-- [ ] Happy path works.
-- [ ] Invalid input is rejected on client and server.
-- [ ] Unauthorized and cross-user access are tested.
-- [ ] Database, API, UI, and tests are in one focused PR.
+## Checklist
+- [ ] Server schema validates all inputs.
+- [ ] Rate limiting and spam controls are active.
+- [ ] Secrets stay server-side.
+- [ ] CRM delivery has retries and duplicate protection.
+- [ ] Form errors preserve input safely.
+- [ ] Privacy notice explains collection and use.
+- [ ] Conversion fires only after server confirmation.
